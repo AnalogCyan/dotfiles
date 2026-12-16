@@ -77,8 +77,8 @@ to `/usr/local/bin`, and zsh as default shell.
 
 - **Starship** cross-platform prompt
 - **zsh plugins** cloned directly to `~/.local/share/zsh/plugins` (no plugin manager)
-- **Zed** installed on both platforms
-- **Editor fallback chain** resolved at shell startup: `zed-insiders → zed → hx → vim`; exported as `EDITOR`, `VISUAL`, `GIT_EDITOR`
+- **Zed** installed on both platforms (macOS: `Zed Preview.app`; its CLI is `zed-preview`, aliased to `zed` in `.zshrc`)
+- **Editor fallback chain** resolved at shell startup: `zed-preview → zed → hx → vim`; exported as `EDITOR`, `VISUAL`, `GIT_EDITOR`
 - **Modern tool aliases** eza, bat (or batcat on Debian), ripgrep, fd (or fdfind on Debian), btop, helix
 - **Agent shells** (Claude Code, Codex, Cursor, Copilot and others, detected by
   environment variable) get the same PATH and environment but skip the
