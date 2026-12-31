@@ -246,6 +246,7 @@ autoload -Uz add-zsh-hook
 function _alias_reminder() {
   local cmd="${1%% *}"
   local alias_val="${aliases[$cmd]}"
-  [[ -n "$alias_val" ]] && print -P "%F{243}alias: $cmd → $alias_val%f"
+  # Not print -P: starship sets PROMPT_SUBST, so print -P would run any $(...) in the alias
+  [[ -n "$alias_val" ]] && print -r -- $'\e[38;5;243m'"alias: $cmd → $alias_val"$'\e[39m'
 }
 add-zsh-hook preexec _alias_reminder
