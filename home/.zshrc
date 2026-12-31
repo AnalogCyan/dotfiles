@@ -208,6 +208,11 @@ export FZF_CTRL_R_OPTS="
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=243,underline"
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
+# Debian's /etc/zsh/zshrc turns on application mode, so up and down send these
+if (( $+widgets[history-substring-search-up] )); then
+  bindkey '^[OA' history-substring-search-up
+  bindkey '^[OB' history-substring-search-down
+fi
 
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
